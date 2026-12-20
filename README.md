@@ -1,14 +1,72 @@
 # NoteTakerApp
 
-An Android app in development for turning a lecturer's speech into editable notes.
+NoteTakerApp is an Android project for students who want to follow a lecture and edit their notes as the teacher speaks. The goal is to transcribe the lecturer on the phone, skip nearby conversations and let students organize their notes by voice without pausing the lecture.
 
-This repository starts with a Kotlin and Jetpack Compose scaffold. The full lecture workflow is still under development.
+> **Early prototype.** The published app displays **Lecture Notes**, **Microphone: Off** and a disabled **Open mic** button. It does not yet capture audio, save notes or contact an AI provider. No model download or API key is needed to inspect this screen.
 
-## Planned workflow
+## What a lecture session will look like
 
-1. Open a note, turn on the microphone and enroll the lecturer's voice with permission.
-2. Transcribe matching speech locally using [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo). Skip uncertain speech when voices overlap.
-3. Edit and format notes while the lecture continues. Close the microphone to stop listening and transcription.
-4. Optionally say “Hey Notes, format my notes” to request a formatting preview from an OpenAI-compatible provider.
+1. **Choose the speaker.** With permission, open a note and tap **Open mic**. Let the teacher speak alone for 10–20 seconds to create a temporary voice reference.
+2. **Take notes.** The app will append timestamped text as the teacher speaks. You can edit an earlier paragraph, add a heading or turn key points into a list while new text arrives.
+3. **Optionally ask for formatting.** After enrolling your own voice and enabling an external provider, say **“Hey Notes, organize the definitions into a numbered list.”** Review the proposed changes before applying them.
+4. **Close the mic.** Capture and transcription will stop together. Finalized text stays in the note. An unfinished sentence may be discarded.
 
-External AI is optional. See the [configuration example](config/ai-formatting.example.json) and [design notes](config/AI_FORMATTING.md). Keep API keys, recordings and local model files out of Git.
+### Example: a biology lecture
+
+| What happens | Expected behavior |
+| --- | --- |
+| Teacher: “Mitosis produces two daughter cells.” | Append the sentence to the note. |
+| A nearby student asks for a pen. | Skip the student's speech. |
+| You: “Hey Notes, make mitosis a heading.” | Request a formatting preview. Keep the command out of the transcript. |
+| The teacher starts explaining meiosis while the request runs. | Keep transcribing. Accepting or undoing the preview should preserve the new paragraph. |
+
+## How speaker filtering will work
+
+The microphone hears the whole room. A speaker verification model will compare short speech segments with the enrolled teacher's voice. [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) will transcribe accepted segments locally through [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
+
+**Overlapping voices are the main limitation.** Matching a teacher's voice cannot remove another person speaking at the same time. The first version will aim to skip uncertain segments, which can leave gaps. Accuracy, battery use and transcription delay still need testing on physical phones.
+
+## Build the prototype
+
+The project uses Kotlin, Jetpack Compose and Material 3. The [app build file](app/build.gradle.kts) specifies Android 8.0 (API 26) or later and compile SDK 37.
+
+1. Install JDK 17, Android SDK Platform 37 and Android SDK Platform-Tools. Set `ANDROID_HOME` to your SDK directory.
+2. Install Gradle 8.14.x on your `PATH` if your checkout lacks the Gradle wrapper.
+3. Clone the project and build a debug APK:
+
+```sh
+git clone https://github.com/geronimodennis/NoteTakerApp.git
+cd NoteTakerApp
+gradle :app:assembleDebug
+```
+
+If the wrapper is present, use `.\gradlew.bat :app:assembleDebug` on Windows or `./gradlew :app:assembleDebug` on macOS/Linux instead.
+
+With an emulator running or a USB debugging device connected, run:
+
+```sh
+adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.notetaker.lecture/.MainActivity
+```
+
+The expected launch screen shows **Microphone: Off**. A disabled microphone button is intentional in this prototype. The build steps are provisional until verified on a clean checkout.
+
+## Privacy and optional AI
+
+The planned default is local transcription and editing. Recording requires permission from the people involved and must follow classroom rules. The design keeps voice references in memory and saves finalized notes locally.
+
+Optional formatting will send the command and authorized note text to an OpenAI-compatible server. The provider can read that text. Check its data policy before enabling this feature. The design excludes microphone audio and voice references from requests.
+
+| Setting | Example or purpose |
+| --- | --- |
+| Base URL | `https://llm.example.com/v1` — the API root, without `/chat/completions` |
+| Model ID | The instruction model name advertised by your server |
+| API key | Enter in the app's secure settings when available. Never commit a real key. |
+| Timeout | 120 seconds by default |
+
+See the [example configuration](config/ai-formatting.example.json) and [provider integration plan](config/AI_FORMATTING.md). These files describe future settings; editing the example does not enable AI in the prototype.
+
+## Reporting issues
+
+[Open an issue](https://github.com/geronimodennis/NoteTakerApp/issues) with your Android version, phone or emulator model, commit ID, steps to reproduce and expected versus actual behavior. For build failures, include `gradle --version` and the first relevant error. Remove personal paths, credentials and classroom content from logs and screenshots.
