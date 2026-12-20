@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "provider": "openai-compatible",
+  "baseUrl": "https://llm.example.com/v1",
+  "model": "qwen4_iq3_xxs",
+  "apiKeyRef": "lecture_notes_ai_key",
+  "timeoutSeconds": 120
+}

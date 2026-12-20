@@ -1,0 +1,37 @@
+# Android and Gradle
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+/LECTURE_APP_HANDOFF.md
+build/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+
+# Credentials and machine-specific settings
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+keystore.properties
+secrets.properties
+config/*.json
+!config/*.example.json
+
+# Local models, recordings and notes
+*.bin
+*.onnx
+*.gguf
+*.safetensors
+*.wav
+*.pcm
+*.m4a
+*.mp3
+*.db
+*.db-*
