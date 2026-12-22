@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="512" height="512" role="img" aria-label="Sol, the purple owl with an open-book face and mint voice bars">
+  <path fill="#250568" d="M144 64Q144 46 162 54L371 157Q552 175 627 289Q702 175 883 157L1092 54Q1110 46 1110 64C1111 226 1165 513 1165 663C1165 967 934 1218 627 1218S89 967 89 663C89 513 143 226 144 64Z"/>
+  <path fill="#fff" d="M213 213C363 250 565 254 627 404C689 254 891 250 1041 213L1063 693C922 662 702 724 627 796C552 724 332 662 191 693Z"/>
+  <g fill="#1b0630">
+    <ellipse cx="427" cy="507" rx="109" ry="113"/>
+    <ellipse cx="827" cy="507" rx="109" ry="113"/>
+  </g>
+  <g fill="white">
+    <circle cx="391" cy="461" r="31"/><circle cx="791" cy="461" r="31"/>
+  </g>
+  <path fill="#ffa400" d="M627 541L687 609L627 684L567 609Z"/>
+  <g fill="#3cf5c3">
+    <rect x="372" y="907" width="66" height="128" rx="33"/>
+    <rect x="473" y="854" width="73" height="227" rx="36"/>
+    <rect x="587" y="816" width="79" height="306" rx="39"/>
+    <rect x="708" y="854" width="73" height="227" rx="36"/>
+    <rect x="815" y="907" width="66" height="128" rx="33"/>
+  </g>
+</svg>

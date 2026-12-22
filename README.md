@@ -1,24 +1,52 @@
-# Scribely Notes
+<h1 align="center">Scribely Notes</h1>
 
 <p align="center">
   <img src="branding/scribely-readme.png" width="780" alt="Scribely Notes logo beside Nib, a songbird wearing headphones and writing in a notebook">
 </p>
 
-*Let your words flow into notes.*<br>
-Local speech recognition powered by Whisper.
+<p align="center">
+  <strong>Let your words flow into notes.</strong><br>
+  Local speech recognition powered by Whisper.
+</p>
 
-Scribely Notes is an offline-first Android app for lectures, meetings, interviews and personal dictation. Its goal is to turn speech into editable notes on your phone, with optional AI assistance for organizing the text.
+<p align="center">
+  <a href="#meet-the-crew">Meet the crew</a> ·
+  <a href="#biology-101">Biology 101</a> ·
+  <a href="#build-the-prototype">Build it</a> ·
+  <a href="#privacy-and-optional-ai">Privacy</a>
+</p>
 
-> **Development status:** The public source is an early Android prototype. The full transcription workflow is still being tested. The steps below describe the intended experience.
+Ever been so busy writing down the last thing your teacher said that you missed the next one? Scribely Notes is an Android app in development for turning lectures, meetings and your own spoken ideas into editable notes.
 
-## What a lecture session will look like
+> **Under construction:** The public prototype opens with the microphone off and the mic button disabled. The scenes below show what we're building. [Follow development on GitHub](https://github.com/geronimodennis/ScribelyNotes/issues).
+
+## Meet the crew
+
+<img align="right" src="branding/sol-listening.svg" width="164" alt="Sol the purple owl listening with a pencil ready">
+
+**Nib** is the little bird in headphones up top. Nib loves a fresh page, a sharp pencil and a good numbered list.
+
+**Sol** is our new owl. Sol has an open book for a face, a sound wave on their belly and one question before every recording: **“Whooo should I listen to?”**
+
+The plan is to let you choose under **Speech Recognition**:
+
+- **Teacher Only** · Follow your lecturer, even when the back row gets chatty.
+- **All Speakers** · Capture a brainstorm in one running note.
+- **Multiple Speakers** · Label each turn so you can tell who suggested pizza.
+- **Personal Dictation** · Talk through an idea on your walk home.
+
+<br clear="right">
+
+## Biology 101
+
+*Nib and Sol take the front row. Someone behind them has forgotten a pen.*
 
 1. **Choose the speaker.** With permission, open a note and tap **Open mic**. Let the teacher speak alone for 10–20 seconds to create a temporary voice reference.
-2. **Take notes.** The app will append timestamped text as the teacher speaks. You can edit an earlier paragraph, add a heading or turn key points into a list while new text arrives.
+2. **Watch the words arrive.** A small panel at the bottom of the editor will show the sentence taking shape. When the teacher finishes a thought, the panel will disappear and a new line will land in your notes.
 3. **Optionally ask for formatting.** After enrolling your own voice and enabling an external provider, say **“Hey Scribely, organize the definitions into a numbered list.”** Review the proposed changes before applying them.
 4. **Close the mic.** Capture and transcription will stop together. Finalized text stays in the note. An unfinished sentence may be discarded.
 
-### Example: a biology lecture
+### What makes it onto the page?
 
 | What happens | Expected behavior |
 | --- | --- |
@@ -27,7 +55,7 @@ Scribely Notes is an offline-first Android app for lectures, meetings, interview
 | You: “Hey Scribely, make mitosis a heading.” | Request a formatting preview. Keep the command out of the transcript. |
 | The teacher starts explaining meiosis while the request runs. | Keep transcribing. Accepting or undoing the preview should preserve the new paragraph. |
 
-## How speaker filtering will work
+## <img src="branding/sol.svg" width="36" alt=""> How does Sol know who's speaking?
 
 The microphone hears the whole room. A speaker verification model will compare short speech segments with the enrolled teacher's voice. [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) will transcribe accepted segments locally through [whisper.cpp](https://github.com/ggml-org/whisper.cpp).
 
