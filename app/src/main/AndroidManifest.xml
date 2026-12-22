@@ -8,7 +8,7 @@
     <application
         android:allowBackup="false"
         android:icon="@android:drawable/sym_def_app_icon"
-        android:label="Lecture Notes"
+        android:label="Scribely Notes"
         android:supportsRtl="true"
         android:theme="@style/Theme.LectureNotes">
 

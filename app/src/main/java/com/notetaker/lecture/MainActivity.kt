@@ -55,7 +55,9 @@ fun MicStatusScreen() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(text = "Lecture Notes", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "Scribely Notes", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "Let your words flow into notes.")
+        Text(text = "Local speech recognition powered by Whisper.")
         Spacer(Modifier.height(24.dp))
         Card {
             Text(

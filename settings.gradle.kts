@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NoteTakerApp"
+rootProject.name = "ScribelyNotes"
 include(":app")

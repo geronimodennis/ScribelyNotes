@@ -1,14 +1,17 @@
-# NoteTakerApp
+# Scribely Notes
 
-NoteTakerApp is an Android project for students who want to follow a lecture and edit their notes as the teacher speaks. The goal is to transcribe the lecturer on the phone, skip nearby conversations and let students organize their notes by voice without pausing the lecture.
+*Let your words flow into notes.*<br>
+Local speech recognition powered by Whisper.
 
-> **Early prototype.** The published app displays **Lecture Notes**, **Microphone: Off** and a disabled **Open mic** button. It does not yet capture audio, save notes or contact an AI provider. No model download or API key is needed to inspect this screen.
+Scribely Notes is an offline-first Android app for lectures, meetings, interviews and personal dictation. Its goal is to turn speech into editable notes on your phone, with optional AI assistance for organizing the text.
+
+> **Development status:** The public source is an early Android prototype. The full transcription workflow is still being tested. The steps below describe the intended experience.
 
 ## What a lecture session will look like
 
 1. **Choose the speaker.** With permission, open a note and tap **Open mic**. Let the teacher speak alone for 10–20 seconds to create a temporary voice reference.
 2. **Take notes.** The app will append timestamped text as the teacher speaks. You can edit an earlier paragraph, add a heading or turn key points into a list while new text arrives.
-3. **Optionally ask for formatting.** After enrolling your own voice and enabling an external provider, say **“Hey Notes, organize the definitions into a numbered list.”** Review the proposed changes before applying them.
+3. **Optionally ask for formatting.** After enrolling your own voice and enabling an external provider, say **“Hey Scribely, organize the definitions into a numbered list.”** Review the proposed changes before applying them.
 4. **Close the mic.** Capture and transcription will stop together. Finalized text stays in the note. An unfinished sentence may be discarded.
 
 ### Example: a biology lecture
@@ -17,7 +20,7 @@ NoteTakerApp is an Android project for students who want to follow a lecture and
 | --- | --- |
 | Teacher: “Mitosis produces two daughter cells.” | Append the sentence to the note. |
 | A nearby student asks for a pen. | Skip the student's speech. |
-| You: “Hey Notes, make mitosis a heading.” | Request a formatting preview. Keep the command out of the transcript. |
+| You: “Hey Scribely, make mitosis a heading.” | Request a formatting preview. Keep the command out of the transcript. |
 | The teacher starts explaining meiosis while the request runs. | Keep transcribing. Accepting or undoing the preview should preserve the new paragraph. |
 
 ## How speaker filtering will work
@@ -35,8 +38,8 @@ The project uses Kotlin, Jetpack Compose and Material 3. The [app build file](ap
 3. Clone the project and build a debug APK:
 
 ```sh
-git clone https://github.com/geronimodennis/NoteTakerApp.git
-cd NoteTakerApp
+git clone https://github.com/geronimodennis/ScribelyNotes.git
+cd ScribelyNotes
 gradle :app:assembleDebug
 ```
 
@@ -69,4 +72,4 @@ See the [example configuration](config/ai-formatting.example.json) and [provider
 
 ## Reporting issues
 
-[Open an issue](https://github.com/geronimodennis/NoteTakerApp/issues) with your Android version, phone or emulator model, commit ID, steps to reproduce and expected versus actual behavior. For build failures, include `gradle --version` and the first relevant error. Remove personal paths, credentials and classroom content from logs and screenshots.
+[Open an issue](https://github.com/geronimodennis/ScribelyNotes/issues) with your Android version, phone or emulator model, commit ID, steps to reproduce and expected versus actual behavior. For build failures, include `gradle --version` and the first relevant error. Remove personal paths, credentials and classroom content from logs and screenshots.

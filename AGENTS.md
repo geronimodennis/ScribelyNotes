@@ -1,4 +1,4 @@
-# NoteTakerApp agent instructions
+# Scribely Notes agent instructions
 
 ## Start here
 
@@ -12,7 +12,7 @@
 - Start with the mic off. Require consent and permission. Close mic, backgrounding, screen lock, permission loss and leaving the note must end capture and cancel pending work. Reject stale callbacks and never auto-resume.
 - Verify the enrolled teacher before transcription. Skip uncertain or mixed speech. Keep audio and temporary voice references out of persistent storage and logs. Never silently fall back to transcribing everyone.
 - Append timestamped text without overwriting rich-text edits, formatting or selection. Autosave locally. Test reopening and process restart.
-- External AI is opt-in. Verify the user's separate voice and wake phrase (“Hey Notes”) for hands-free commands. Continue lecture transcription during requests. Send only authorized text to the configured provider. Preview changes and support reject, accept and undo without losing subsequent edits or speech. Protect keys with Android Keystore.
+- External AI is opt-in. Verify the user's separate voice and wake phrase (“Hey Scribely”) for hands-free commands. Continue lecture transcription during requests. Send only authorized text to the configured provider. Preview changes and support reject, accept and undo without losing subsequent edits or speech. Protect keys with Android Keystore.
 
 ## Models and release
 
