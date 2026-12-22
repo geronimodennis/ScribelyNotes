@@ -1,5 +1,9 @@
 # Scribely Notes
 
+<p align="center">
+  <img src="branding/scribely-readme.png" width="780" alt="Scribely Notes logo beside Nib, a songbird wearing headphones and writing in a notebook">
+</p>
+
 *Let your words flow into notes.*<br>
 Local speech recognition powered by Whisper.
 
