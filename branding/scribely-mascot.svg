@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">Nib, the Scribely Notes songbird, listening and writing</title>
+  <defs>
+    <linearGradient id="blue" x2=".32" y2="1">
+      <stop stop-color="#766fff"/><stop offset=".55" stop-color="#5240e7"/><stop offset="1" stop-color="#3425b8"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".7" y2="1">
+      <stop stop-color="#98ffdf"/><stop offset="1" stop-color="#22d5c4"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".7" stop-color="#f9fbff"/><stop offset="1" stop-color="#d1dcff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#211858" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tail and feet -->
+    <path fill="url(#blue)" d="M179 332Q90 354 48 320Q34 362 81 385L55 386Q87 432 181 399Z"/>
+    <!-- Headband and right ear -->
+    <path stroke-width="34" fill="none" d="M110 196C105 14 365-8 386 181"/>
+    <path stroke="url(#mint)" stroke-width="18" fill="none" d="M110 196C105 14 365-8 386 181"/>
+    <rect x="356" y="158" width="60" height="99" rx="29" fill="url(#mint)" transform="rotate(-10 386 207)"/>
+    <!-- Silhouette and crest -->
+    <path fill="url(#blue)" d="M245 430C106 430 107 340 121 267C64 146 164 79 200 80Q156 63 168 32Q220 31 244 77Q247 34 285 25Q305 49 277 85C367 70 412 193 370 276C401 375 343 430 245 430Z"/>
+    <path fill="#a49aff" stroke="none" d="M185 44Q212 46 228 71Q200 69 185 44M265 64Q266 47 281 40Q286 52 265 64"/>
+    <path fill="url(#snow)" stroke="none" d="M276 159C227 110 149 152 153 216C154 273 215 278 190 322C155 389 210 419 261 413C347 405 381 341 344 282C403 234 366 110 308 139Q288 146 276 159Z"/>
+    <!-- Eyes and smiling beak -->
+    <g stroke="none" fill="#211858">
+      <ellipse cx="229" cy="210" rx="20" ry="29"/>
+      <ellipse cx="332" cy="201" rx="17" ry="27"/>
+      <g fill="white">
+        <circle cx="235" cy="199" r="7"/><circle cx="337" cy="191" r="6"/>
+        <circle cx="223" cy="217" r="3"/><circle cx="328" cy="207" r="3"/>
+      </g>
+      <g fill="#ff9a98">
+        <ellipse cx="201" cy="247" rx="17" ry="8"/>
+        <ellipse cx="353" cy="234" rx="12" ry="7"/>
+      </g>
+    </g>
+    <path fill="#ff8161" stroke-width="6" d="M252 238Q283 303 310 233Z"/>
+    <path fill="#ffbf4b" stroke-width="6" d="M252 237Q278 200 312 231Q281 256 252 237Z"/>
+    <!-- Headphone -->
+    <g transform="rotate(-12 116 219)">
+      <rect x="76" y="152" width="87" height="126" rx="42" fill="#342496"/>
+      <rect x="51" y="162" width="88" height="108" rx="40" fill="url(#mint)"/>
+      <path fill="none" stroke-width="9" d="M78 212v12m17-30v43m17-34v25"/>
+    </g>
+    <path fill="url(#blue)" d="M148 347C95 352 59 301 80 261Q88 245 99 258Q105 229 123 248Q139 228 148 257C151 275 172 280 176 310Q179 335 148 347Z"/>
+    <path fill="none" stroke="#938dff" stroke-width="9" d="M93 279Q90 303 115 320"/>
+    <!-- Open notebook -->
+    <path fill="url(#mint)" d="M182 392L312 384L434 376L485 445L355 486Q334 499 314 486L166 461Z"/>
+    <path fill="white" stroke-width="6" d="M184 448L197 380Q269 367 321 400Q360 359 425 361L469 436Q391 443 337 477Q264 449 184 448Z"/>
+    <path stroke-width="5" fill="none" d="M321 400L337 477"/>
+    <path fill="none" stroke="#adb6ed" stroke-width="6" d="M218 405Q261 402 298 419M214 426Q244 424 277 433M356 415L390 402M362 434L429 413"/>
+    <!-- Writing wing and fountain pen -->
+    <path fill="#4032c9" d="M349 288Q400 273 427 322L406 367Q355 370 330 335"/>
+    <g transform="translate(372 415) rotate(25)">
+      <rect x="-17" y="-179" width="34" height="144" rx="16" fill="url(#mint)"/>
+      <path fill="#ffce61" stroke-width="6" d="M-14-45L-21-27L0 4L21-27L14-45Z"/>
+      <path stroke-width="5" d="M0-18V0"/>
+      <path fill="#fff" stroke-width="5" d="M-18-161H18V-148H-18Z"/>
+    </g>
+    <path fill="url(#blue)" d="M407 309C380 293 352 317 362 330C342 348 377 373 403 362Q446 344 433 318Q425 307 407 309Z"/>
+    <path fill="none" stroke="#938dff" stroke-width="7" d="M380 319Q390 312 404 320"/>
+    <path fill="none" stroke="#5240e7" d="M433 177l19-11m-12 39 25 2m-32 25 17 12"/>
+  </g>
+</svg>
